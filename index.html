@@ -2,16 +2,126 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f7a5c" />
-    <title>Baybayin: learn to read and write</title>
+    <title>Learn Baybayin in 10 Minutes: Free Lessons for the Filipino Script</title>
+    <meta
+      name="description"
+      content="Learn to read and write Baybayin, the old Filipino script, in about 10 minutes. Five short, playful lessons, then write your own name in Baybayin. Free, no sign-up."
+    />
+    <link rel="canonical" href="https://baybayinn.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="darwiniquina.com" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#22b573" />
+
+    <!-- Link previews on Facebook, Messenger, X and others -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Baybayin" />
+    <meta property="og:url" content="https://baybayinn.vercel.app/" />
+    <meta property="og:title" content="Learn Baybayin in 10 Minutes" />
+    <meta
+      property="og:description"
+      content="Five short, playful lessons on the old Filipino script, then write your name in Baybayin. Free, no sign-up."
+    />
+    <meta property="og:image" content="https://baybayinn.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Learn Baybayin in 10 minutes, with Ba, Tarsier and Kalabaw" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Learn Baybayin in 10 Minutes" />
+    <meta
+      name="twitter:description"
+      content="Five short, playful lessons on the old Filipino script, then write your name in Baybayin."
+    />
+    <meta name="twitter:image" content="https://baybayinn.vercel.app/og-image.png" />
+
+    <!-- Structured data for search engines and AI answers -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Baybayin",
+            "alternateName": "Learn Baybayin in 10 Minutes",
+            "url": "https://baybayinn.vercel.app/",
+            "description": "A free, Duolingo-style web app that teaches the basics of reading and writing Baybayin, the old Filipino script, in about 10 minutes.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any (web browser)",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "about": { "@type": "Thing", "name": "Baybayin", "sameAs": "https://en.wikipedia.org/wiki/Baybayin" },
+            "educationalLevel": "Beginner",
+            "teaches": "Reading and writing the Baybayin script: vowels, consonants, kudlit marks and simple words",
+            "creator": { "@type": "Person", "url": "https://darwiniquina.com" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Baybayin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Baybayin is a script that was used to write Tagalog and other languages in the Philippines before and during early Spanish colonization. Each consonant carries an \"a\" sound, and small marks called kudlit change that vowel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does it take to learn Baybayin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The basics are small: 3 vowels, 14 consonants and two kudlit marks. This app teaches them in five short lessons that take about 10 minutes in total."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I write my name in Baybayin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Type your name and the app spells it in Baybayin, lets you trace each character, and makes a picture of your handwritten name to share. Letters Baybayin lacks use the closest sound, such as r to d and f to p."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Readable without JavaScript, for crawlers and AI tools; the app replaces it when it starts. -->
+      <main class="seo-fallback">
+        <h1>Learn Baybayin in 10 minutes</h1>
+        <p>
+          A free, playful course on Baybayin, the old Filipino script. Three friends teach it: Ba (a living ᜊ),
+          Tarsier and Kalabaw the carabao. No sign-up.
+        </p>
+        <h2>What you learn</h2>
+        <ol>
+          <li>The three vowels: A, E/I and O/U.</li>
+          <li>Consonants Ba to Ma, each carrying an "a" sound.</li>
+          <li>Consonants Na to Ya, including Nga.</li>
+          <li>Kudlit marks that turn ba into bi or bu.</li>
+          <li>First words such as aso (dog), puso (heart) and kubo (hut).</li>
+        </ol>
+        <p>Then write your own name in Baybayin and share a picture of your handwriting.</p>
+        <h2>Questions</h2>
+        <h3>What is Baybayin?</h3>
+        <p>
+          A script used to write Tagalog and other languages in the Philippines before and during early Spanish
+          colonization. Each consonant carries an "a" sound, and kudlit marks change the vowel.
+        </p>
+        <h3>How long does it take to learn?</h3>
+        <p>The basics are 3 vowels, 14 consonants and two kudlit marks: about 10 minutes here.</p>
+        <p>Made by <a href="https://darwiniquina.com">darwiniquina.com</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

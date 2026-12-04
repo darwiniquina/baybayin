@@ -430,3 +430,9 @@ button.card3d:active:not(:disabled) { border-bottom-width: 2px; transform: trans
 .share-actions .btn { margin: 0; min-width: 0; text-decoration: none; }
 .share-note-wrap { min-height: 1.6em; }
 .share-note { margin: 0; font-weight: 900; color: var(--green-text); }
+
+/* Text shown before the app starts (and to crawlers that do not run JavaScript) */
+.seo-fallback { max-width: 600px; margin: 0 auto; padding: 40px 20px; line-height: 1.5; }
+.seo-fallback h1 { font-size: 2rem; }
+.seo-fallback h2 { margin-top: 1.4em; font-size: 1.3rem; }
+.seo-fallback h3 { font-size: 1.05rem; }

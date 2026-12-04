@@ -1,0 +1,18 @@
+# Baybayin: learn to read and write in 10 minutes
+
+> A free, Duolingo-style web app at https://baybayinn.vercel.app that teaches the basics of Baybayin, the old Filipino script, in five short lessons (about 10 minutes), then lets you write your name in Baybayin. No sign-up. Made by https://darwiniquina.com.
+
+## What it teaches
+
+- Lesson 1, vowels: A (ᜀ), E/I (ᜁ), O/U (ᜂ). Baybayin has three vowel letters; E and I share one, O and U share one.
+- Lesson 2, consonants Ba to Ma: ᜊ ba, ᜃ ka, ᜇ da, ᜄ ga, ᜑ ha, ᜎ la, ᜋ ma. Every consonant carries an "a" sound.
+- Lesson 3, consonants Na to Ya: ᜈ na, ᜅ nga, ᜉ pa, ᜐ sa, ᜆ ta, ᜏ wa, ᜌ ya. Nga is a single letter.
+- Lesson 4, kudlit marks: a mark above turns ba into bi (ᜊᜒ); a mark below turns it into bu (ᜊᜓ).
+- Lesson 5, first words: aso (dog), puso (heart), kubo (hut), ina (mother), mata (eye), bata (child).
+
+## Features
+
+- Each lesson: short study cards with memory hints, then 7 questions (pick the sound, pick the character, build a word, draw the character).
+- Write your name: type a name, see it in Baybayin, trace each character, and get a shareable picture of your own handwriting next to the printed form.
+- Letters Baybayin lacks use the closest sound: r to d, f to p, v to b, z to s, c to k or s, j to dy.
+- Runs in the browser on phones and computers; progress is saved on the device.
