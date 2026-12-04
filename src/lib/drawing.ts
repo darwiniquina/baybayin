@@ -1,7 +1,8 @@
 // Checks a hand drawing by shape, not stroke order. The drawing and each
 // character are cropped to their ink and scaled to a small grid. The drawing
-// counts as correct when the target is the closest of all characters the
-// learner has seen, so look-alikes (ka / i, na / ba) are told apart.
+// counts as correct when the target is (nearly) the closest of all characters
+// the learner has seen, at the best of a few small tilts, so look-alikes
+// (ka / i, na / ba) are told apart.
 // shortcut: template matching, not a trained model. Upgrade if real users get
 // fair drawings rejected (or scribbles accepted) too often.
 
@@ -36,22 +37,40 @@ export function shapeDistance(a: Uint8Array, b: Uint8Array, size = GRID): number
   return (meanNearest(ca, cb) + meanNearest(cb, ca)) / 2
 }
 
+// A hand trace is rarely upright; ka / da / i only differ by a few cells, so a
+// small tilt used to make a look-alike win.
+const TILTS = [-15, -10, -5, 0, 5, 10, 15] // degrees
+// How much worse than the best match the target may score and still pass.
+export const SLACK = 0.3
+
+function rotate(grid: Uint8Array, degrees: number, size: number): Uint8Array {
+  if (degrees === 0) return grid
+  const [sin, cos] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)]
+  const mid = (size - 1) / 2
+  const out = new Uint8Array(grid.length)
+  for (const [x, y] of inkCells(grid, size)) {
+    const rx = Math.round(mid + (x - mid) * cos - (y - mid) * sin)
+    const ry = Math.round(mid + (x - mid) * sin + (y - mid) * cos)
+    if (rx >= 0 && rx < size && ry >= 0 && ry < size) out[ry * size + rx] = 1
+  }
+  return out
+}
+
 export function isCorrectDrawing(
   drawn: Uint8Array,
   target: string,
   templates: Map<string, Uint8Array>,
   size = GRID,
 ): boolean {
-  let best = ''
+  const tilted = TILTS.map((t) => rotate(drawn, t, size))
+  let targetDistance = Infinity
   let bestDistance = Infinity
   for (const [glyph, grid] of templates) {
-    const d = shapeDistance(drawn, grid, size)
-    if (d < bestDistance) {
-      best = glyph
-      bestDistance = d
-    }
+    const d = Math.min(...tilted.map((t) => shapeDistance(t, grid, size)))
+    if (glyph === target) targetDistance = d
+    bestDistance = Math.min(bestDistance, d)
   }
-  return best === target && bestDistance <= MAX_DISTANCE
+  return targetDistance <= MAX_DISTANCE && targetDistance <= bestDistance + SLACK
 }
 
 // ---- Browser-only helpers below (canvas) ----

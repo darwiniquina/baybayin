@@ -11,6 +11,7 @@ const LINE_WIDTH = 12 // CSS pixels
 
 export default function DrawPad({ canvasRef, guide, locked, onInkChange }: Props) {
   const last = useRef<{ x: number; y: number } | null>(null)
+  const strokes = useRef<{ x: number; y: number }[][]>([]) // so Undo can redraw all but the last
 
   // Match the canvas pixels to its on-screen size so lines stay sharp on phones.
   useEffect(() => {
@@ -39,12 +40,14 @@ export default function DrawPad({ canvasRef, guide, locked, onInkChange }: Props
     ctx.lineTo(to.x, to.y)
     ctx.stroke()
     last.current = to
+    strokes.current.at(-1)!.push(to)
   }
 
   function start(e: PointerEvent<HTMLCanvasElement>) {
     if (locked) return
     e.currentTarget.setPointerCapture(e.pointerId)
     last.current = null
+    strokes.current.push([])
     draw(point(e)) // a tap leaves a dot, which matters for kudlit marks
     onInkChange(true)
   }
@@ -53,10 +56,27 @@ export default function DrawPad({ canvasRef, guide, locked, onInkChange }: Props
     if (last.current && !locked) draw(point(e))
   }
 
-  function clear() {
+  function redraw() {
     const canvas = canvasRef.current!
-    canvas.getContext('2d')!.clearRect(0, 0, canvas.width, canvas.height)
-    onInkChange(false)
+    const ctx = canvas.getContext('2d')!
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    for (const stroke of strokes.current) {
+      ctx.beginPath()
+      stroke.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)))
+      if (stroke.length === 1) ctx.lineTo(stroke[0].x, stroke[0].y) // a tap is a dot
+      ctx.stroke()
+    }
+    onInkChange(strokes.current.length > 0)
+  }
+
+  function clear() {
+    strokes.current = []
+    redraw()
+  }
+
+  function undo() {
+    strokes.current.pop()
+    redraw()
   }
 
   return (
@@ -76,9 +96,14 @@ export default function DrawPad({ canvasRef, guide, locked, onInkChange }: Props
           onPointerCancel={() => (last.current = null)}
         />
       </div>
-      <button className="link-btn" onClick={clear} disabled={locked}>
-        Clear
-      </button>
+      <div>
+        <button className="link-btn" onClick={undo} disabled={locked}>
+          Undo
+        </button>
+        <button className="link-btn" onClick={clear} disabled={locked}>
+          Clear
+        </button>
+      </div>
     </div>
   )
 }
