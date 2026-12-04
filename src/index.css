@@ -376,6 +376,9 @@ button.card3d:active:not(:disabled) { border-bottom-width: 2px; transform: trans
   padding: 18px 20px 28px;
 }
 .welcome-foot .btn { margin-left: 0; width: 100%; }
+.made-by { margin: 4px 0 0; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.made-by a { color: var(--green-text); font-weight: 900; text-decoration: none; }
+.made-by a:hover { text-decoration: underline; }
 
 /* Rewards */
 /* Correct-answer celebrations float over the page and never take taps. */

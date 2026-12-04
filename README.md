@@ -1,7 +1,7 @@
 # Baybayin
 
 A short, Duolingo-style intro to reading and writing Baybayin: 5 lessons, each a short study part (one card per new letter or word) then 7 questions, about 10 minutes.
-Three animated hosts teach it: Ba (a living ᜊ), Tarsi the tarsier and Kalabaw the carabao.
+Three animated hosts teach it: Ba (a living ᜊ), Tarsier and Kalabaw the carabao.
 
 Stack: Vite + React + TypeScript, animations with Motion (`motion/react`). No backend: progress (XP, completed lessons) lives in `localStorage`.
 Glyphs are real Unicode (U+1700 block) rendered with the Noto Sans Tagalog web font.

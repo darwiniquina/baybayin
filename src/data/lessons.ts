@@ -13,7 +13,7 @@ export type Item = {
 }
 
 export type Host = 'ba' | 'tarsier' | 'carabao'
-export const HOST_NAMES: Record<Host, string> = { ba: 'Ba', tarsier: 'Tarsi', carabao: 'Kalabaw' }
+export const HOST_NAMES: Record<Host, string> = { ba: 'Ba', tarsier: 'Tarsier', carabao: 'Kalabaw' }
 
 export type Lesson = {
   id: string

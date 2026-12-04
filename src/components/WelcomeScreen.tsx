@@ -73,6 +73,12 @@ export default function WelcomeScreen({ progress, onStart, onName }: Props) {
         <button className="btn secondary" onClick={onName}>
           Write your name
         </button>
+        <p className="made-by">
+          Made by{' '}
+          <a href="https://darwiniquina.com" target="_blank" rel="noopener">
+            darwiniquina.com
+          </a>
+        </p>
       </motion.footer>
     </div>
   )
