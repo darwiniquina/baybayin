@@ -54,7 +54,7 @@ export default function NameScreen({ onExit }: { onExit: () => void }) {
             </>
           )}
           <p className="muted">
-            Letters Baybayin doesn't have use the closest sound: r→d, f→p, v→b, z→s, c→k or s, j→dy.
+            Baybayin has no R, F, V, Z, C or J, so those letters become the closest sound: r→d, f→p, v→b, z→s, c→k or s, j→dy.
           </p>
         </main>
         <LessonFoot>
