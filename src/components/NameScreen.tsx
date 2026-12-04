@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { ALL_LESSONS, VIRAMA, glyphOf } from '../data/lessons.ts'
 import { nameToBaybayin } from '../lib/name.ts'
@@ -6,7 +6,8 @@ import { checkDrawing } from '../lib/drawing.ts'
 import DrawPad from './DrawPad.tsx'
 import { LessonFoot, LessonTop } from './LessonScreen.tsx'
 import Mascot from './Mascot.tsx'
-import { Celebration, Confetti, WinStar } from './Rewards.tsx'
+import { Celebration, Confetti } from './Rewards.tsx'
+import ShareName from './ShareName.tsx'
 
 // The drawing is told apart from every single character the lessons teach.
 const TAUGHT = [
@@ -24,9 +25,11 @@ export default function NameScreen({ onExit }: { onExit: () => void }) {
   const [checking, setChecking] = useState(false)
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null)
   const [attempt, setAttempt] = useState(0) // remounts the pad for a fresh try
+  const [drawings, setDrawings] = useState<HTMLCanvasElement[]>([]) // the accepted drawing of each character
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
-  const words = nameToBaybayin(name)
+  const words = useMemo(() => nameToBaybayin(name), [name])
+  const wordDrawings = useMemo(() => byWord(drawings, words.map((w) => w.length)), [drawings, words])
   const chars = words.flat()
   const written = words.map((w) => w.map((s) => s.glyph).join('')).join(' ')
 
@@ -69,14 +72,13 @@ export default function NameScreen({ onExit }: { onExit: () => void }) {
         <main className="lesson-body done">
           <div className="win-stage">
             <Confetti />
-            <WinStar />
           </div>
           <h2>You wrote your name!</h2>
-          <Mascot who="ba" mood="cheer" size={100} say="Maganda! Beautiful!" />
-          <div className="bay prompt-glyph">{written}</div>
+          <Mascot who="ba" mood="cheer" size={90} say="Maganda! Here it is, in your own hand." />
+          <ShareName name={name} written={written} words={wordDrawings} />
         </main>
         <LessonFoot>
-          <button className="link-btn" onClick={() => setStep(0)}>
+          <button className="link-btn" onClick={() => (setDrawings([]), setStep(0))}>
             Practice again
           </button>
           <button className="btn" onClick={onExit}>
@@ -109,6 +111,13 @@ export default function NameScreen({ onExit }: { onExit: () => void }) {
   }
 
   function next() {
+    // Keep a copy of this drawing for the share image before the pad remounts.
+    const pad = canvasRef.current!
+    const copy = document.createElement('canvas')
+    copy.width = pad.width
+    copy.height = pad.height
+    copy.getContext('2d')!.drawImage(pad, 0, 0)
+    setDrawings((d) => Object.assign([...d], { [step!]: copy }))
     retry()
     setStep(step! + 1)
   }
@@ -153,4 +162,10 @@ export default function NameScreen({ onExit }: { onExit: () => void }) {
       </LessonFoot>
     </div>
   )
+}
+
+// Splits the drawings back into words, for word spacing in the share image.
+function byWord(drawings: HTMLCanvasElement[], lengths: number[]): HTMLCanvasElement[][] {
+  let i = 0
+  return lengths.map((n) => drawings.slice(i, (i += n)).filter(Boolean))
 }

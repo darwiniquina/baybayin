@@ -24,8 +24,10 @@ npm run build   # type check + production build into dist/
   close to the o/u dot for this check.
 - `src/lib/name.ts`: turns a typed name into Baybayin for the "Write your name" page.
 - `src/lib/progress.ts`: XP, unlocking, saving.
+- `src/lib/nameCard.ts`: draws the 1080x1920 share picture: the learner's handwritten name, the printed form under it, and the site link. Runs on the device.
 - `src/components/Mascot.tsx`: the three characters, each with idle, happy, sad and cheer moods.
-- `src/components/Rewards.tsx`: win star, confetti, and the in-lesson combo flame.
+- `src/components/Rewards.tsx`: win star, confetti, the combo flame, and the correct-answer and streak celebrations.
+- `src/components/ShareName.tsx`: preview of that picture with Share, Copy image, Download and Copy link.
 - `src/components/`: also the welcome menu, path, lesson and write-your-name screens.
 
 ## Adding a lesson
